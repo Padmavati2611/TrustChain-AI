@@ -1,0 +1,6 @@
+{
+  "name": "TrustChain AI",
+  "description": "Decentralized Academic & Research Credential Verification Platform with Cryptographic Proofs, Blockchain Registry, QR Verification, and AI Risk Intelligence.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

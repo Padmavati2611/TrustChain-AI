@@ -1,0 +1,1328 @@
+# PROJECT: TRUSTCHAIN AI
+## Decentralized Academic & Research Credential Verification Platform
+
+Act as a senior full-stack software engineer, blockchain developer, AI engineer, cybersecurity specialist, and UI/UX designer.
+
+Build a complete, modern, responsive, full-stack web application called **TrustChain AI**. This is a real-world-oriented hackathon project, not just a static landing page or UI prototype.
+
+The platform should help students, colleges, companies, recruiters, universities, and research institutions issue, manage, share, and verify academic credentials, internship certificates, training certificates, research credentials, and project completion certificates.
+
+The primary real-world use case is:
+
+A student applies for a job and mentions several internships and certificates on their resume. During the interview, the HR interviewer scans a QR code attached to a certificate or displayed on the student's digital portfolio. TrustChain AI opens a public verification page and checks the credential's authenticity, issuer identity, cryptographic fingerprint, blockchain record, and revocation status.
+
+The goal is to make credential verification fast, transparent, tamper-evident, and independent of manual email verification.
+
+---
+
+# 1. CORE PROJECT OBJECTIVES
+
+Build a platform that supports:
+
+- Academic credential verification
+- Internship certificate verification
+- Training and course certificate verification
+- Research paper and research approval verification
+- Project completion certificate verification
+- Institutional credential issuance
+- Student digital credential portfolio
+- Employer and recruiter verification
+- QR-based verification
+- Blockchain-based tamper-evident records
+- Digital issuer signatures
+- Credential revocation
+- AI-powered document risk screening
+- Government academic credential integration readiness
+- Real-time verification
+- Secure credential management
+- Audit trail and transaction history
+
+The application must be fully responsive and support desktop, laptop, tablet, and mobile screens.
+
+---
+
+# 2. GOVERNMENT DATA SOURCE — DIGILOCKER / NAD
+
+Use India's official DigiLocker and National Academic Depository (NAD) ecosystem as the intended official academic credential integration source.
+
+Official portals:
+
+DigiLocker:
+https://www.digilocker.gov.in/
+
+National Academic Depository:
+https://nad.digilocker.gov.in/
+
+Verifier information:
+https://nad.digilocker.gov.in/Verifier
+
+IMPORTANT INTEGRATION REQUIREMENTS:
+
+- Do not scrape DigiLocker.
+- Do not scrape private certificates from websites.
+- Do not bypass authentication or consent.
+- Do not invent APIs, endpoints, credentials, access tokens, or government data.
+- Do not claim that the application is officially partnered with DigiLocker or NAD.
+- Do not pretend to have real API access if API credentials have not been provided.
+- Use only official documented integration mechanisms and authorized API access.
+- Respect user consent, authentication, authorization, privacy, and applicable terms.
+- Build a modular DigiLocker/NAD integration service that can be connected once approved credentials and access are available.
+
+Create a dedicated integration module:
+
+`digilockerService`
+
+It should support:
+
+- Integration configuration
+- Official API connection placeholder
+- Authorization and consent flow placeholder
+- Credential retrieval where authorized access is available
+- Credential metadata mapping
+- Verification response mapping
+- Connection status
+- Integration health status
+- Error handling
+- Token management securely on the backend
+- Mock/demo integration mode when official credentials are unavailable
+
+Display integration status clearly:
+
+1. Connected — Authorized official integration
+2. Pending Authorization — API access not configured
+3. Demo Mode — Sample data is being used
+4. Connection Error — Integration temporarily unavailable
+
+Do not display government-verified credentials in demo mode.
+
+Create a dedicated DigiLocker Integration page with:
+
+- Official integration explanation
+- Connection status
+- Authorization status
+- Last successful synchronization
+- Available credential types
+- Connect button (only when actual integration is configured)
+- Consent information
+- Disconnect option
+- Integration logs
+- Demo-mode indicator
+
+If API access is unavailable, allow users to explore the UI using clearly labelled sample data. Never represent simulated results as live government responses.
+
+---
+
+# 3. OTHER VALID DATA SOURCES
+
+Support credential data from the following authorized sources:
+
+A. Government academic credential providers
+
+- DigiLocker/NAD
+- Participating educational institutions
+- Authorized government credential systems
+
+B. Educational institutions
+
+- Colleges
+- Universities
+- Research institutions
+- Training institutes
+
+C. Internship providers
+
+- Companies
+- Authorized internship organizations
+- Skill-development providers
+- Professional training organizations
+
+D. Student-submitted credentials
+
+Students may upload existing certificates for review.
+
+However, uploading a document must NOT automatically make it officially verified.
+
+Display the correct status:
+
+- Uploaded — Not Verified
+- Issuer Confirmation Pending
+- Issuer Verified
+- Cryptographically Verified
+- Blockchain Verified
+- Revoked
+- Rejected
+- Demo Credential
+
+Every credential must include a source/provenance field:
+
+- DigiLocker/NAD
+- Institution Issued
+- Company Issued
+- Authorized API
+- Student Uploaded
+- Demo Dataset
+
+Display the data source on the verification result page.
+
+---
+
+# 4. USER ROLES AND AUTHENTICATION
+
+Create secure registration, login, logout, forgot password, and role-based access.
+
+Roles:
+
+1. Student
+2. Institution Administrator
+3. Authorized Issuer
+4. Employer / Recruiter
+5. Platform Administrator
+
+Student registration:
+
+- Full name
+- Email
+- Password
+- Student ID (optional)
+- Institution
+- Graduation year
+
+Institution registration:
+
+- Institution name
+- Official email
+- Institution type
+- Address
+- Website
+- Registration details
+- Contact person
+- Issuer authorization status
+
+Employer registration:
+
+- Company name
+- Official email
+- HR / recruiter information
+- Organization verification status
+
+Security:
+
+- Password hashing
+- Secure sessions or JWT
+- Role-based access control
+- Rate limiting
+- Input validation
+- Protected routes
+- Authentication middleware
+- Secure logout
+
+Unverified organizations must not issue officially verified credentials.
+
+---
+
+# 5. WEBSITE PAGES
+
+Build the following complete pages.
+
+## A. PUBLIC LANDING PAGE
+
+Design a professional futuristic landing page.
+
+Include:
+
+- TrustChain AI logo
+- Navigation bar
+- Home
+- How It Works
+- Verify Credential
+- For Institutions
+- For Students
+- DigiLocker Integration
+- About
+- Login
+- Register
+
+Hero heading:
+
+"Trust Every Credential.
+Verify Every Achievement."
+
+Subtitle:
+
+"Secure academic, internship and research credentials through cryptographic verification and blockchain technology."
+
+Hero buttons:
+
+- Verify a Credential
+- Get Started
+- Explore Platform
+
+Show animated 3D blockchain network visualization.
+
+Include:
+
+- Floating credential cards
+- Animated verification shield
+- 3D blockchain nodes
+- Glowing connections
+- QR-code visual
+- Credential verification animation
+
+Sections:
+
+1. Problem statement
+2. Our solution
+3. How verification works
+4. Features
+5. Use cases
+6. Institutions
+7. Students
+8. Recruiters
+9. DigiLocker/NAD integration information
+10. Security and privacy
+11. FAQ
+12. Footer
+
+Do not make the 3D effects interfere with readability.
+
+---
+
+# 6. STUDENT DASHBOARD
+
+Create a complete student dashboard.
+
+Features:
+
+- Welcome message
+- Student profile
+- Total credentials
+- Verified credentials
+- Pending credentials
+- Revoked credentials
+- Credential search
+- Filter by category
+- Sort by date
+- Credential cards
+- Verification status badges
+
+Credential categories:
+
+- Academic
+- Internship
+- Research
+- Project
+- Course
+- Training
+- Hackathon
+- Workshop
+- Other
+
+Each credential card should display:
+
+- Credential name
+- Issuer
+- Issue date
+- Category
+- Verification status
+- Source
+- QR code
+
+Actions:
+
+- View credential
+- Download certificate
+- Download QR
+- Copy verification link
+- Share
+- Add to portfolio
+- View verification history
+
+Create a digital portfolio page.
+
+Portfolio features:
+
+- Public/private settings
+- Shareable portfolio URL
+- Portfolio QR code
+- Verified credentials
+- Credential details
+- Downloadable portfolio
+- Resume-friendly credential links
+
+The public portfolio must never expose private student information without consent.
+
+---
+
+# 7. INSTITUTION / ISSUER DASHBOARD
+
+Build a complete issuer dashboard.
+
+Show:
+
+- Total issued credentials
+- Active credentials
+- Revoked credentials
+- Pending approvals
+- Total verification requests
+- Verification activity chart
+- Recent transactions
+- Institution status
+- Blockchain status
+
+Features:
+
+- Upload certificates
+- Create credentials manually
+- Bulk credential upload via CSV
+- Approve credentials
+- Issue credentials
+- Generate hashes
+- Digitally sign credentials
+- Generate QR codes
+- Download QR
+- Revoke credentials
+- Reissue corrected credentials
+- Search students
+- View credential records
+- Audit history
+
+Only authorized issuers can issue verified credentials.
+
+---
+
+# 8. CREDENTIAL ISSUANCE SYSTEM
+
+Create a credential issuance form.
+
+Fields:
+
+- Student full name
+- Student ID
+- Credential title
+- Credential category
+- Issuer name
+- Issuer ID
+- Institution
+- Course/program
+- Internship company
+- Internship role
+- Project title
+- Research title
+- Start date
+- Completion date
+- Issue date
+- Expiry date (optional)
+- Credential description
+- Certificate PDF upload
+- Issuer approval
+- Source of credential
+
+Support multiple credential types with dynamic forms.
+
+Issuance workflow:
+
+1. Authorized issuer logs in.
+2. Issuer enters credential details.
+3. Issuer uploads the certificate.
+4. System validates file type and size.
+5. System generates SHA-256 hash.
+6. Issuer signs the credential record.
+7. System records credential proof on blockchain.
+8. Database stores metadata.
+9. QR code is generated.
+10. Student receives the issued credential.
+11. Credential becomes available in student portfolio.
+
+---
+
+# 9. QR CODE SYSTEM
+
+Generate a unique QR code for every issued credential.
+
+QR codes must contain a verification URL, not private personal data.
+
+Example URL:
+
+`https://yourdomain.com/verify/TC-10001`
+
+Create QR codes for:
+
+- Individual credentials
+- Student credential portfolio
+- Issuer credentials
+
+QR actions:
+
+- Download PNG
+- Download SVG if supported
+- Copy verification URL
+- Share
+- Print
+- Embed into certificate PDF
+
+QR codes must be functional.
+
+When scanned with a mobile phone, they must open the public verification page.
+
+Create QR codes using a reliable QR library.
+
+Do not use decorative QR codes that do not encode a working URL.
+
+---
+
+# 10. PUBLIC VERIFICATION PAGE
+
+This is the most important feature.
+
+The verification page must be accessible without login.
+
+Provide these verification options:
+
+1. Scan QR code
+2. Enter Credential ID
+3. Paste verification link
+4. Upload certificate PDF
+
+The verification engine must check:
+
+- Credential record existence
+- Document hash
+- Issuer digital signature
+- Issuer authorization status
+- Blockchain record
+- Revocation status
+- Credential source
+- Expiry status if applicable
+
+Verification results:
+
+## VALID
+
+Green verification badge.
+
+Display:
+
+- Credential title
+- Student name (only permitted public information)
+- Issuer
+- Issue date
+- Credential ID
+- Source
+- Hash match
+- Signature validation
+- Blockchain transaction
+- Revocation status
+- Verification timestamp
+
+## TAMPERED
+
+Red alert.
+
+Explain that the uploaded document's fingerprint differs from the issued credential.
+
+## REVOKED
+
+Orange/red alert.
+
+Explain that the issuer has revoked the credential.
+
+## NOT FOUND
+
+Explain that no matching credential exists in the verification database.
+
+## UNTRUSTED ISSUER
+
+Explain that the issuer has not been authorized by TrustChain AI.
+
+## PENDING VERIFICATION
+
+Explain that the certificate has been uploaded but the issuer has not confirmed authenticity.
+
+Do not claim a document is valid merely because its QR code opens the website.
+
+The QR code is only the locator. Actual cryptographic verification is required.
+
+---
+
+# 11. EXISTING INTERNSHIP CERTIFICATE VERIFICATION
+
+Support certificates from companies that have not yet integrated with TrustChain AI.
+
+Workflow:
+
+1. Student uploads certificate.
+2. System extracts relevant metadata.
+3. System calculates SHA-256 hash.
+4. System identifies the issuer.
+5. System checks whether issuer is registered.
+6. If registered, request issuer confirmation.
+7. If an authorized official API exists, use the approved integration.
+8. If no integration exists, show Issuer Confirmation Pending.
+9. Provide an issuer confirmation request workflow.
+10. After authorized confirmation, the credential may be registered and issued on TrustChain AI.
+11. Generate a QR code for the newly verified credential.
+
+Never automatically mark an unverified upload as VALID.
+
+---
+
+# 12. BLOCKCHAIN IMPLEMENTATION
+
+Implement an actual blockchain proof-of-concept.
+
+Preferred technologies:
+
+- Solidity
+- Hardhat
+- ethers.js
+- Local Hardhat network for development
+- Optional Sepolia testnet if configured
+
+Smart contract functions:
+
+- Register authorized issuer
+- Remove/suspend issuer
+- Issue credential
+- Verify credential
+- Revoke credential
+- Check issuer authorization
+- Check revocation status
+- Retrieve issuance timestamp
+- Retrieve credential record
+
+Store only minimal non-personal proof data on-chain.
+
+Never store:
+
+- Student passwords
+- Personal documents
+- Certificate PDFs
+- Private keys
+- Sensitive personal information
+
+Use hashes or privacy-safe identifiers.
+
+Display:
+
+- Blockchain network
+- Contract address
+- Transaction hash
+- Block number
+- Timestamp
+- Issuer wallet
+- Credential hash
+
+Include a blockchain status indicator.
+
+If blockchain is not configured, show:
+
+"Demo blockchain mode"
+
+Do not falsely claim a transaction has been submitted to a real public blockchain.
+
+---
+
+# 13. CRYPTOGRAPHIC VERIFICATION
+
+Implement:
+
+- SHA-256 fingerprinting
+- Issuer digital signatures
+- Signature verification
+- Hash comparison
+- Credential integrity validation
+
+Use secure standard cryptographic libraries.
+
+The verification process should be:
+
+Uploaded file
+→ SHA-256 hash
+→ Compare against issued fingerprint
+→ Verify issuer signature
+→ Check issuer authorization
+→ Check blockchain record
+→ Check revocation status
+→ Return verification result
+
+Demonstrate tampering.
+
+Even a modified file must produce a different hash and fail the original-file integrity check.
+
+---
+
+# 14. AI FEATURES
+
+Add a genuine AI-assisted module called:
+
+"TrustChain AI Risk Intelligence"
+
+AI must support verification, not replace cryptographic verification.
+
+Features:
+
+## A. Suspicious Document Metadata Analysis
+
+Analyze permitted metadata such as:
+
+- PDF creation date
+- Modification date
+- PDF creator
+- Producer software
+- Missing metadata
+- Unusual editing indicators
+- Unexpected inconsistencies
+- Document properties
+
+Generate a risk score:
+
+0–30: Low Risk
+
+31–60: Review Recommended
+
+61–100: High Risk
+
+Show:
+
+- Risk score
+- Risk category
+- Explanation
+- Flagged indicators
+- Recommendation for human review
+
+Never claim that metadata alone proves fraud.
+
+## B. Credential Recommendation Engine
+
+Recommend useful actions to students:
+
+- Credentials missing from portfolio
+- Certificates that need issuer confirmation
+- Credentials that are expiring
+- Credentials requiring re-verification
+- Recommended credential categories based on their profile
+- Relevant skills or certification suggestions based on the user's career goals
+- Recommendations for improving their verified portfolio
+
+## C. AI Recruiter Assistance
+
+Allow recruiters to:
+
+- View credential verification summaries
+- Identify unverified credentials
+- View verification status
+- Filter candidate credential categories
+- Generate an explainable credential summary
+
+AI must not automatically reject candidates or make employment decisions.
+
+## D. AI Explanation
+
+Add a natural-language explanation of verification results.
+
+Example:
+
+"Verification successful. The uploaded certificate fingerprint matches the issued credential. The issuer is authorized, the blockchain record exists, and the credential is not revoked."
+
+For tampered documents:
+
+"The uploaded document does not match the original issued credential. The calculated fingerprint differs from the registered fingerprint."
+
+AI must never override a failed cryptographic check.
+
+If an AI API is unavailable, provide a transparent rule-based fallback. Do not pretend AI is connected.
+
+---
+
+# 15. DATABASE DESIGN
+
+Use PostgreSQL.
+
+Create a normalized database schema.
+
+Tables:
+
+1. users
+2. institutions
+3. issuers
+4. credentials
+5. credential_files
+6. credential_verifications
+7. verification_logs
+8. blockchain_transactions
+9. revoked_credentials
+10. issuer_authorizations
+11. student_profiles
+12. portfolio_settings
+13. notifications
+14. AI_risk_reports
+15. integration_settings
+16. audit_logs
+
+Credentials table should contain:
+
+- Credential ID
+- Student ID
+- Issuer ID
+- Institution ID
+- Credential title
+- Category
+- Source
+- Issue date
+- Expiry date
+- Certificate hash
+- Signature
+- Verification status
+- Blockchain transaction
+- QR URL
+- Revocation status
+- Created timestamp
+- Updated timestamp
+
+Track data provenance.
+
+For every credential, clearly identify whether it came from:
+
+- DigiLocker/NAD authorized integration
+- Institution-issued record
+- Company-issued record
+- Authorized API
+- Student upload
+- Demo dataset
+
+Create database migrations and seed data.
+
+---
+
+# 16. DEMO DATA
+
+If real government API access is not available, create realistic but fictional sample data.
+
+Create:
+
+- 3 demo institutions
+- 3 demo internship issuers
+- 10–20 demo credentials
+- 5 demo students
+- 2 demo recruiters
+- 1 demo administrator
+- 1 valid credential
+- 1 tampered test credential
+- 1 revoked credential
+- 1 pending credential
+- 1 untrusted issuer credential
+
+All demo records must be labelled:
+
+"DEMO DATA — NOT AN OFFICIAL GOVERNMENT VERIFICATION"
+
+Do not use fabricated credentials belonging to real companies as proof of authenticity.
+
+Create a demo mode switch or demo environment banner.
+
+---
+
+# 17. ADMIN PANEL
+
+Platform administrator dashboard:
+
+- Total users
+- Total institutions
+- Total issuers
+- Total credentials
+- Verification requests
+- Pending issuer approvals
+- Revoked credentials
+- Blockchain activity
+- Integration status
+- AI risk alerts
+
+Admin functionality:
+
+- Approve institution
+- Reject institution
+- Approve issuer
+- Suspend issuer
+- Manage users
+- Review suspicious credentials
+- Manage revocations
+- View audit logs
+- Manage integration settings
+- View blockchain transactions
+- View system health
+
+---
+
+# 18. NOTIFICATIONS
+
+Create in-app notifications for:
+
+- Credential issued
+- Credential verified
+- Verification failed
+- Credential revoked
+- Issuer approved
+- Issuer rejected
+- Issuer confirmation request
+- Certificate expiring
+- Integration disconnected
+
+Optional email integration should be configurable.
+
+Do not hardcode fake email sending.
+
+---
+
+# 19. UI/UX DESIGN — FUTURISTIC 3D
+
+Create a premium modern interface.
+
+Design direction:
+
+- Futuristic cybersecurity dashboard
+- Glassmorphism
+- Dark navy / midnight blue
+- Electric cyan
+- Violet accents
+- Soft gradients
+- White typography
+- Professional spacing
+- Rounded cards
+- Subtle shadows
+- Smooth transitions
+- Responsive layouts
+- Modern typography
+- Premium enterprise design
+
+3D elements:
+
+- Animated blockchain nodes
+- Interactive 3D credential cards
+- Rotating security shield
+- Floating verified certificate
+- QR scanning animation
+- Animated hash visualization
+- 3D network connections
+- Credential particles
+- Interactive dashboard charts
+
+Use Three.js or React Three Fiber where appropriate.
+
+Use Framer Motion for smooth animations.
+
+Use Lucide icons.
+
+Use a modern 3D hero section, but keep all dashboard pages usable and fast.
+
+Avoid excessive animations, unnecessary spinning, distracting backgrounds, and poor readability.
+
+Support reduced-motion accessibility.
+
+---
+
+# 20. UI/UX COMPONENTS
+
+Create reusable components:
+
+- Navigation bar
+- Sidebar
+- Dashboard cards
+- Credential cards
+- Verification badge
+- QR modal
+- QR scanner
+- Upload component
+- File preview
+- Status indicator
+- Blockchain transaction card
+- Issuer card
+- AI risk card
+- Charts
+- Notification panel
+- Confirmation dialogs
+- Loading states
+- Empty states
+- Error states
+- Toast notifications
+- Search bar
+- Filter controls
+- Pagination
+
+Every button must have a working action.
+
+No decorative buttons that do nothing.
+
+---
+
+# 21. REAL-TIME FEATURES
+
+Implement:
+
+- Instant verification API response
+- Live dashboard updates where feasible
+- Credential status updates
+- Verification activity
+- Notification updates
+- Blockchain transaction status
+- QR verification
+- Revocation status updates
+
+Use polling, WebSockets, or another appropriate mechanism if necessary.
+
+Ensure verification status updates when a credential is revoked.
+
+---
+
+# 22. SECURITY AND PRIVACY
+
+Implement:
+
+- Password hashing
+- Secure authentication
+- Role-based permissions
+- Input validation
+- File validation
+- Upload limits
+- Malware-scanning integration readiness
+- Rate limiting
+- Secure API endpoints
+- CORS configuration
+- CSRF protection where applicable
+- SQL injection prevention
+- XSS prevention
+- Secure secrets management
+- Private file storage
+- Access control
+- Audit logs
+- Consent-based credential sharing
+
+Student personal information must not be publicly exposed.
+
+Public verification pages should display only the minimum information required to verify the credential.
+
+Never expose private API keys, wallet private keys, OAuth tokens, or passwords in frontend code or GitHub.
+
+---
+
+# 23. TECH STACK
+
+Use a maintainable full-stack architecture.
+
+Preferred stack:
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Three.js / React Three Fiber
+- Lucide React
+- QR code library
+
+Backend:
+- Node.js
+- Express
+- TypeScript
+- REST API
+
+Database:
+- PostgreSQL
+- Prisma ORM
+
+Blockchain:
+- Solidity
+- Hardhat
+- ethers.js
+
+Cryptography:
+- SHA-256
+- Digital signatures
+- Secure cryptographic libraries
+
+AI:
+- Python or backend AI service
+- AI API only when properly configured
+- Rule-based fallback
+
+File storage:
+- Secure local development storage
+- Production storage adapter for authorized private cloud storage
+
+Authentication:
+- Secure role-based authentication
+
+Use `.env` configuration for secrets.
+
+---
+
+# 24. API ENDPOINTS
+
+Create structured REST APIs.
+
+Authentication:
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+POST /api/auth/logout
+
+GET /api/auth/me
+
+Student:
+
+GET /api/student/dashboard
+
+GET /api/student/credentials
+
+GET /api/student/portfolio
+
+Credential:
+
+POST /api/credentials
+
+GET /api/credentials/:id
+
+POST /api/credentials/:id/issue
+
+POST /api/credentials/:id/revoke
+
+POST /api/credentials/upload
+
+Verification:
+
+POST /api/verify/upload
+
+GET /api/verify/:credentialId
+
+POST /api/verify/qr
+
+Issuer:
+
+GET /api/issuer/dashboard
+
+GET /api/issuer/credentials
+
+POST /api/issuer/approve
+
+Blockchain:
+
+GET /api/blockchain/status
+
+GET /api/blockchain/transactions
+
+DigiLocker:
+
+GET /api/integrations/digilocker/status
+
+POST /api/integrations/digilocker/connect
+
+POST /api/integrations/digilocker/callback
+
+POST /api/integrations/digilocker/verify
+
+AI:
+
+POST /api/ai/analyze-document
+
+POST /api/ai/recommendations
+
+POST /api/ai/explain-verification
+
+Admin:
+
+GET /api/admin/dashboard
+
+GET /api/admin/issuers
+
+POST /api/admin/issuers/:id/approve
+
+POST /api/admin/issuers/:id/suspend
+
+Implement proper validation, authentication, authorization, error handling, and response formats.
+
+Do not create fake success responses for integrations that are not configured.
+
+---
+
+# 25. LIVE DEMO SCENARIO
+
+Create a guided hackathon demo mode.
+
+Scenario:
+
+A student is applying for an AI/ML job and shares three certificates.
+
+Demo credentials:
+
+1. Python Internship Certificate
+2. Machine Learning Internship Certificate
+3. Web Development Internship Certificate
+
+Demo workflow:
+
+1. Institution logs in.
+2. Uploads a sample certificate.
+3. Creates a credential.
+4. System calculates SHA-256 hash.
+5. Issuer digitally signs credential.
+6. Credential is recorded on the local blockchain.
+7. QR code is generated.
+8. Student dashboard displays credential.
+9. Recruiter scans QR.
+10. Verification page displays VALID.
+11. Upload modified certificate.
+12. Verification page displays TAMPERED.
+13. Issuer revokes credential.
+14. Verify again.
+15. Display REVOKED.
+16. Show transaction history.
+
+Include a reset demo button for restoring the demo environment.
+
+---
+
+# 26. TESTING
+
+Implement tests for:
+
+- Registration
+- Login
+- Role permissions
+- Credential issuance
+- SHA-256 hash generation
+- Signature verification
+- Valid credential
+- Tampered credential
+- Revoked credential
+- Untrusted issuer
+- Missing credential
+- QR generation
+- QR verification
+- File upload validation
+- Blockchain contract functions
+- API error handling
+
+Include a test report page showing:
+
+- Total tests
+- Passed
+- Failed
+- Test coverage where available
+
+---
+
+# 27. DEPLOYMENT
+
+Prepare the project for deployment.
+
+Frontend:
+- Vercel or Netlify
+
+Backend:
+- Render or another suitable backend hosting service
+
+Database:
+- PostgreSQL managed database
+
+Blockchain:
+- Local Hardhat development network
+- Optional Sepolia testnet
+
+Prepare:
+
+- Environment variables
+- `.env.example`
+- Database migrations
+- Seed script
+- Smart contract deployment instructions
+- README
+- Setup instructions
+- Deployment instructions
+- Demo instructions
+
+Do not hardcode localhost addresses into production configuration.
+
+Use configurable environment variables.
+
+---
+
+# 28. IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+Build the application in a structured manner.
+
+First inspect the existing project files before modifying them.
+
+Do not unnecessarily delete working features.
+
+Do not generate a frontend-only mockup when a working backend is requested.
+
+Do not leave critical features as empty buttons.
+
+Do not generate fake verification results.
+
+Do not claim DigiLocker is connected without actual authorized access.
+
+Do not claim credentials are government verified when they are demo credentials.
+
+Do not store private documents on public blockchain.
+
+Do not create a static website with nonfunctional dashboards.
+
+Use clean code, reusable components, clear naming, proper folder structure, and error handling.
+
+If an external service requires credentials, build its integration module, configuration page, setup documentation, and a transparent demo fallback.
+
+When completing each module:
+
+1. Implement it.
+2. Test it.
+3. Fix errors.
+4. Confirm that the feature works.
+5. Continue to the next module.
+
+---
+
+# 29. FINAL EXPECTED OUTPUT
+
+Deliver a complete functional application with:
+
+- Modern futuristic 3D landing page
+- Student dashboard
+- Institution dashboard
+- Issuer management
+- Employer/recruiter verification
+- Admin panel
+- QR code generation
+- QR code scanning
+- Credential issuance
+- Certificate upload
+- SHA-256 fingerprinting
+- Digital signature
+- Blockchain integration
+- Revocation
+- Public verification
+- Student portfolio
+- AI risk screening
+- AI recommendations
+- DigiLocker/NAD integration architecture
+- Integration status dashboard
+- Database
+- API backend
+- Authentication
+- Sample dataset
+- Real-time verification workflow
+- Testing
+- Deployment configuration
+- README documentation
+
+The final application should feel like a professional enterprise cybersecurity and digital credential platform.
+
+The primary user journey must be completely functional:
+
+Institution issues credential → Student receives credential and QR → Employer scans QR → System independently verifies the credential → VALID / TAMPERED / REVOKED result is displayed.
+
+Prioritize functionality, trust, security, usability, real-world applicability, and an impressive hackathon presentation.
+
+Build the complete project now. Do not stop after creating the landing page or describing the architecture.
