@@ -1,86 +1,497 @@
-# TrustChain AI — Decentralized Academic & Research Credential Verification Platform
+# TrustChain AI
+### Decentralized Academic & Research Credential Verification Platform
 
-TrustChain AI is a full-stack cryptographic and blockchain-assisted credential issuance and verification platform built for universities, research institutions, employers, students, and recruiters.
+TrustChain AI is a full-stack credential issuance and verification platform designed to help universities, educational institutions, research organizations, employers, students, and recruiters verify academic and professional credentials with greater transparency and security.
 
-## Architecture Overview
+The platform combines AI-assisted document risk analysis, cryptographic verification, QR-based certificate validation, database-backed records, and blockchain-assisted audit proofs.
 
-- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4, Three.js interactive verification scene, camera & image QR scanning (`jsqr`), live WebSocket updates.
-- **Backend**: Node.js + Express + WebSockets (`ws`) with deterministic verification checks, Ed25519 digital signature engine, SHA-256 hashing, `pdf-lib` certificate & QR embedding, rate limiting, and RBAC authentication.
-- **Database**: PostgreSQL (Cloud SQL) managed with Drizzle ORM (`src/db/schema.ts`).
-- **Smart Contract**: Solidity (`contracts/TrustChainRegistry.sol`) with Hardhat deployment script (`scripts/deploy-contract.ts`) and `ethers` v6 RPC integration.
-- **AI Risk & Explanation Layer**: Server-side `@google/genai` integration (`gemini-4-hydrogen`) for PDF metadata fraud-risk analysis, plain-language verification summaries, student career readiness guidance, and recruiter candidate digests (with deterministic rule-based fallbacks when API keys are omitted).
-- **DigiLocker / NAD Integration Module**: Consent-first, standards-oriented integration layer (`src/services/digilockerService.ts`) supporting `Demo Mode`, `Pending Authorization`, `Connected`, and `Connection Error` states without scraping or unauthorized claims.
+Its goal is to make credential verification more reliable, reduce certificate fraud, and provide a trusted way to issue, manage, verify, and share academic credentials.
 
 ---
 
-## Quick Start & Local / Preview Runtime
+## Table of Contents
 
-1. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-2. **Database configuration**:
-   Ensure Cloud SQL PostgreSQL connection environment variables (`SQL_HOST`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DATABASE`, `SQL_PORT`) are configured in your runtime environment. Push schema changes via:
-   ```bash
-   npx drizzle-kit push --config=src/db/drizzle.config.ts
-   ```
-
-3. **Run development server** (mounts Vite middleware + Express API + WebSocket on port `3000`):
-   ```bash
-   npm run dev
-   ```
-
-4. **Production build & start**:
-   ```bash
-   npm run build
-   npm start
-   ```
+- [Problem Statement](#-problem-statement)
+- [Our Solution](#-our-solution)
+- [Key Features](#-key-features)
+- [Technology Stack](#-technology-stack)
+- [System Architecture](#-system-architecture)
+- [How It Works](#-how-it-works)
+- [Project Structure](#-project-structure)
+- [Installation and Setup](#-installation-and-setup)
+- [Environment Variables](#-environment-variables)
+- [Running the Application](#-running-the-application)
+- [Blockchain Integration](#-blockchain-integration)
+- [DigiLocker Integration](#-digilocker-integration)
+- [Testing](#-testing)
+- [Security and Privacy](#-security-and-privacy)
+- [Deployment](#-deployment)
+- [Future Enhancements](#-future-enhancements)
 
 ---
 
-## Smart Contract Compilation & Deployment (`TrustChainRegistry.sol`)
+## 🎯 Problem Statement
 
-TrustChain AI stores **only privacy-preserving SHA-256/keccak256 credential hashes and issuer wallet authorizations** on-chain — never student PII or raw PDFs.
+Academic and professional certificates are important for education, employment, and career development. However, traditional verification processes often face challenges:
 
-- **Contract path**: `contracts/TrustChainRegistry.sol`
-- **Hardhat config**: `hardhat.config.cjs`
-- **Deploy script**: `scripts/deploy-contract.ts`
+- Fake or modified certificates can be difficult to identify.
+- Manual verification takes time and effort.
+- Institutions and employers may lack a common verification workflow.
+- Students need a convenient way to share trusted credentials.
+- Maintaining transparent records of certificate issuance and revocation can be challenging.
 
-To deploy to a live testnet or local Hardhat node:
-1. Configure `BLOCKCHAIN_RPC_URL` and `BLOCKCHAIN_PRIVATE_KEY` in your environment.
-2. Compile and deploy using Hardhat:
-   ```bash
-   npx hardhat compile
-   npx hardhat run scripts/deploy-contract.ts --network sepolia
-   ```
-3. Set `BLOCKCHAIN_CONTRACT_ADDRESS` to the deployed contract address.
+## 💡 Our Solution
 
-When live RPC credentials are absent, TrustChain AI explicitly runs in **Demo Blockchain Mode**, persisting deterministic EVM-format transaction proofs (`txHash`, block number, gas used, event logs) in PostgreSQL so every issuance, revocation, and verification flow can be inspected end to end.
+TrustChain AI provides a digital platform where institutions can issue credentials, students can manage their certificates, and recruiters or other authorized users can verify their authenticity.
 
----
+It combines:
 
-## DigiLocker / NAD Configuration
+1. AI-assisted document risk analysis.
+2. SHA-256 hashing and Ed25519 digital signatures.
+3. QR-code-based certificate verification.
+4. PostgreSQL database management.
+5. Solidity smart-contract integration.
+6. Role-based access and credential governance.
 
-`src/services/digilockerService.ts` implements OAuth 2.0 / PKCE-ready consent flows without scraping private portals.
-- Without `DIGILOCKER_CLIENT_ID`, `DIGILOCKER_CLIENT_SECRET`, and `DIGILOCKER_REDIRECT_URI`, the module operates in explicit **Demo Mode** (`DEMO DATA — NOT AN OFFICIAL GOVERNMENT VERIFICATION`).
-- Configure those variables in your server secrets to switch to live authorized OAuth handshakes.
+The application also supports demo modes for integrations that require external authorization or blockchain credentials.
 
 ---
 
-## Role-Based Demo Walkthrough
+## ✨ Key Features
 
-Visit `/demo` inside the running application for one-click login across roles and a **Reset Demo Data** button:
+### 1. Digital Certificate Issuance
 
-1. **Public Verification (`/verify` or `/verify/TC-10001`)**:
-   - Inspect `TC-10001` (`VALID`), `TC-10006` (`REVOKED`), `TC-10011` (`PENDING_VERIFICATION`), and `TC-10012` (`UNTRUSTED_ISSUER`).
-   - Download `TC-10001` PDF vs. the Tampered PDF simulation and upload both in **Upload Certificate File** to watch SHA-256 hash mismatch detection trigger `TAMPERED`.
-2. **Institution / Company Issuer (`/issuer`)**:
-   - Issue single or bulk CSV credentials (auto-generates QR URL + downloadable PDF + Ed25519 signature + blockchain proof).
-   - Approve pending student-uploaded certificates, revoke active credentials, or reissue corrected versions.
-3. **Student Dashboard & Portfolio (`/student`, `/portfolio/aarav-kulkarni`)**:
-   - Toggle public visibility & PII controls (`showEmail`, `showStudentId`), upload unverified external certificates (never auto-verified), and generate AI career recommendations.
-4. **Admin Governance (`/admin`)**:
-   - Approve/suspend pending institutions & issuers, inspect AI document risk scores, and review audit logs.
-5. **Live Test Report (`/tests`)**:
-   - Runs automated checks (`T-01` through `T-14`) against live cryptographic, database, API, PDF, QR, blockchain, and DigiLocker endpoints.
+- Issue individual academic and research credentials.
+- Support bulk credential issuance through CSV.
+- Generate downloadable PDF certificates.
+- Generate QR-based verification URLs.
+- Create cryptographic signatures and credential hashes.
+
+### 2. Certificate Verification
+
+- Verify credentials through a public verification interface.
+- Scan certificate QR codes.
+- Upload certificate files for verification.
+- Compare document hashes to identify modifications.
+- Display verification results such as valid, revoked, pending verification, or untrusted issuer.
+
+### 3. AI-Powered Risk Intelligence
+
+Powered by Google's Gemini API.
+
+- Analyze PDF metadata for potential document fraud risks.
+- Generate understandable verification summaries.
+- Provide student career-readiness guidance.
+- Generate recruiter-facing candidate summaries.
+- Use deterministic rule-based fallbacks when the AI API key is unavailable.
+
+### 4. Blockchain-Assisted Credential Proofs
+
+- Solidity-based credential registry.
+- Smart-contract deployment using Hardhat.
+- Ethers.js integration for blockchain RPC communication.
+- Credential issuance, revocation, and verification proof records.
+- Demo Blockchain Mode when live blockchain credentials are not configured.
+
+### 5. Student Dashboard and Portfolio
+
+- View and manage credential information.
+- Upload external certificates for review.
+- Control selected public profile information.
+- Manage email and student ID visibility.
+- Access AI-generated career recommendations.
+
+External certificate uploads are not automatically treated as verified credentials.
+
+### 6. Institution and Issuer Management
+
+- Issue single or bulk certificates.
+- Approve pending student-uploaded credentials.
+- Revoke active credentials.
+- Reissue corrected credentials.
+- Generate downloadable certificate records.
+
+### 7. Administrator Governance
+
+- Manage institutions and issuers.
+- Approve or suspend pending institutions and issuers.
+- Review document risk scores.
+- Inspect audit logs.
+- Manage credential governance workflows.
+
+### 8. DigiLocker / NAD Integration Module
+
+- Consent-first integration workflow.
+- OAuth 2.0 / PKCE-ready architecture.
+- Demo Mode when credentials are not configured.
+- Pending Authorization, Connected, and Connection Error states.
+
+Live government integration requires authorized client credentials. Demo Mode does not represent official government verification.
+
+### 9. Live Test Report
+
+The application includes a test interface at `/tests` for automated checks covering cryptographic operations, database access, API endpoints, PDF handling, QR functionality, blockchain, and DigiLocker workflows.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript, Vite |
+| Styling | Tailwind CSS v4 |
+| UI and Animation | Lucide React, Motion |
+| 3D Graphics | Three.js |
+| Backend | Node.js, Express.js |
+| Real-time Communication | WebSockets (`ws`) |
+| AI Integration | Google Gemini API (`@google/genai`) |
+| Database | PostgreSQL |
+| Database ORM | Drizzle ORM |
+| Blockchain | Solidity, Hardhat, Ethers.js |
+| Cryptography | SHA-256, Ed25519 |
+| PDF Processing | pdf-lib, pdfjs-dist |
+| QR Code | qrcode, jsqr, ZXing |
+| File Upload | Multer |
+| Hosting | Render (deployment configuration) |
+
+---
+
+## 🏗️ System Architecture
+
+TrustChain AI follows a full-stack architecture.
+
+```text
+             USERS
+               |
+               v
+       REACT + TYPESCRIPT
+          FRONTEND
+               |
+               v
+       NODE.JS + EXPRESS
+           BACKEND
+               |
+       +-------+--------+
+       |       |        |
+       v       v        v
+   GEMINI   POSTGRES   CRYPTOGRAPHY
+     AI      DATABASE    ENGINE
+       |       |        |
+       +-------+--------+
+               |
+               v
+       BLOCKCHAIN LAYER
+       SOLIDITY + ETHERS
+               |
+               v
+       CREDENTIAL PROOFS
+```
+
+The application uses WebSockets for real-time communication where required.
+
+---
+
+## 🔄 How It Works
+
+### Credential Issuance
+
+1. An authorized institution or issuer accesses the platform.
+2. The issuer enters credential information or uploads a CSV file.
+3. The system processes the credential.
+4. A cryptographic hash and digital signature are generated.
+5. A QR verification URL and downloadable PDF certificate are created.
+6. A blockchain proof is recorded through the configured blockchain integration or demo mode.
+
+### Credential Verification
+
+1. A user opens the public verification page.
+2. The user enters a credential ID, scans its QR code, or uploads a certificate.
+3. The application retrieves the corresponding credential record.
+4. Cryptographic checks are performed.
+5. The application checks the credential status.
+6. The verification result is displayed.
+
+### AI Risk Analysis
+
+1. The document is submitted for risk analysis.
+2. The server-side Gemini integration analyzes available PDF metadata.
+3. A risk assessment and explanation are generated.
+4. A deterministic fallback is available when the AI service is not configured.
+
+---
+
+## 📁 Project Structure
+
+```text
+TrustChain-AI/
+│
+├── contracts/
+│   └── TrustChainRegistry.sol
+│
+├── scripts/
+│   └── deploy-contract.ts
+│
+├── src/
+│   ├── db/
+│   │   └── schema.ts
+│   ├── services/
+│   │   └── digilockerService.ts
+│   ├── components/
+│   ├── pages/
+│   └── application source files
+│
+├── .env.example
+├── .gitignore
+├── hardhat.config.cjs
+├── index.html
+├── package.json
+├── package-lock.json
+├── server.ts
+├── tsconfig.json
+└── vite.config.ts
+```
+
+---
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+Install the following:
+
+- Node.js
+- npm
+- Git
+- PostgreSQL database
+- VS Code (recommended)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Padmavati2611/TrustChain-AI.git
+```
+
+### 2. Open the Project
+
+```bash
+cd TrustChain-AI
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the root directory using `.env.example` as the reference.
+
+Add the required configuration values before starting the application.
+
+### 5. Configure the Database
+
+Provide the PostgreSQL connection settings and apply the Drizzle schema:
+
+```bash
+npx drizzle-kit push --config=src/db/drizzle.config.ts
+```
+
+---
+
+## 🔐 Environment Variables
+
+The project uses environment variables for API credentials, database access, sessions, and optional integrations.
+
+| Variable | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Google Gemini AI integration |
+| `APP_URL` | Public application URL used for QR verification links |
+| `SESSION_SECRET` | Secret used for session-token signing |
+| `SQL_HOST` | PostgreSQL host |
+| `SQL_USER` | PostgreSQL username |
+| `SQL_PASSWORD` | PostgreSQL password |
+| `SQL_DATABASE` | Database name |
+| `SQL_PORT` | PostgreSQL port |
+| `DIGILOCKER_CLIENT_ID` | Optional DigiLocker client ID |
+| `DIGILOCKER_CLIENT_SECRET` | Optional DigiLocker client secret |
+| `DIGILOCKER_REDIRECT_URI` | Optional DigiLocker redirect URI |
+| `BLOCKCHAIN_RPC_URL` | Optional blockchain RPC endpoint |
+| `BLOCKCHAIN_CONTRACT_ADDRESS` | Deployed smart-contract address |
+| `BLOCKCHAIN_PRIVATE_KEY` | Blockchain deployment or signing key |
+| `BLOCKCHAIN_NETWORK_NAME` | Blockchain network name |
+
+**Important:** Never upload your actual `.env` file, API keys, database passwords, session secrets, or private keys to GitHub.
+
+DigiLocker and blockchain settings are optional for their respective demo modes. Configure live credentials only when authorized and available.
+
+---
+
+## ▶️ Running the Application
+
+### Development Mode
+
+```bash
+npm run dev
+```
+
+The development server runs the Vite frontend, Express backend, and WebSocket service together on port `3000`.
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+### Start the Application
+
+```bash
+npm start
+```
+
+### TypeScript Check
+
+```bash
+npm run lint
+```
+
+---
+
+## ⛓️ Blockchain Integration
+
+The project includes a Solidity smart contract:
+
+```text
+contracts/TrustChainRegistry.sol
+```
+
+Hardhat is used for smart-contract compilation and deployment, while Ethers.js provides blockchain RPC integration.
+
+### Compile the Contract
+
+```bash
+npx hardhat compile
+```
+
+### Deploy to Sepolia
+
+Configure the blockchain environment variables, then run:
+
+```bash
+npx hardhat run scripts/deploy-contract.ts --network sepolia
+```
+
+After deployment, configure the deployed contract address in `BLOCKCHAIN_CONTRACT_ADDRESS`.
+
+**Privacy approach:** Credential hashes and issuer wallet authorizations are used for blockchain proof workflows. Raw certificate PDFs and student personally identifiable information are not intended to be stored on-chain.
+
+When live RPC credentials are unavailable, the application provides an explicitly identified Demo Blockchain Mode.
+
+---
+
+## 🏛️ DigiLocker / NAD Integration
+
+TrustChain AI includes a consent-first DigiLocker / NAD integration module.
+
+The integration supports demo and authorization states and is designed for authorized OAuth-based connectivity.
+
+Without valid DigiLocker credentials, the application remains in Demo Mode. Demo Mode must not be interpreted as an official government verification.
+
+---
+
+## 🧪 Testing
+
+The application includes a Live Test Report interface:
+
+```text
+/tests
+```
+
+It provides automated checks identified as `T-01` through `T-14` for major application workflows, including:
+
+- Cryptographic verification.
+- Database connectivity.
+- API operations.
+- PDF processing.
+- QR functionality.
+- Blockchain operations.
+- DigiLocker integration.
+
+---
+
+## 🔒 Security and Privacy
+
+TrustChain AI uses multiple security-oriented mechanisms:
+
+- SHA-256 credential hashing.
+- Ed25519 digital signatures.
+- Role-based access control.
+- Session-token signing.
+- API rate limiting.
+- Credential status management.
+- Privacy-preserving blockchain proof design.
+
+These mechanisms support credential integrity and controlled access. They do not replace independent security audits or official institutional verification.
+
+---
+
+## 🚀 Deployment
+
+The application can be deployed as a Node.js web service.
+
+For Render, the intended commands are:
+
+**Build Command**
+
+```bash
+npm install && npm run build
+```
+
+**Start Command**
+
+```bash
+npm start
+```
+
+Configure the required environment variables in the hosting provider before starting the application.
+
+The public application URL should be configured as `APP_URL` when required for QR verification links.
+
+Database connectivity and any optional external integrations must also be configured for the deployed environment.
+
+---
+
+## 🔮 Future Enhancements
+
+Potential future improvements include:
+
+- Expanded institutional onboarding and verification workflows.
+- Additional authorized academic record integrations.
+- Enhanced AI-assisted document risk analysis.
+- More blockchain network support.
+- Improved analytics and audit dashboards.
+- Stronger automated testing and monitoring.
+- Further accessibility and user experience improvements.
+
+---
+
+## 🎓 Project Information
+
+**Project Name:** TrustChain AI  
+**Category:** Web Development / AI / Blockchain  
+**Project Type:** Full-Stack Credential Verification Platform  
+
+Built to explore how AI, cryptography, and blockchain-assisted verification can improve trust in academic and research credentials.
+
+
+
+
+---
+
+**TrustChain AI — Making Digital Credentials More Verifiable, Transparent, and Trustworthy.**
